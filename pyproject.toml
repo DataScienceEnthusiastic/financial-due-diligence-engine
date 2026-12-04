@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "financial-due-diligence-engine"
+version = "0.1.0"
+description = "Component 01: Multi-Format Document Extraction Engine for Autonomous Financial Due Diligence"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PyMuPDF>=1.24.0",
+    "pdfplumber>=0.11.0",
+    "pypdf>=4.0.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "openpyxl>=3.1.0",
+    "xlrd>=2.0.1",
+    "charset-normalizer>=3.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "reportlab>=4.1.0",
+    "Pillow>=10.0.0",
+]
+
+[project.scripts]
+dd-extract = "due_diligence.cli.extract:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

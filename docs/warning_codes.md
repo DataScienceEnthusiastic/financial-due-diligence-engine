@@ -1,0 +1,27 @@
+# Extraction Warning Codes
+
+| Code | Severity | Meaning | Likely Cause | Reviewer Action |
+| --- | --- | --- | --- | --- |
+| `PDF_CELL_BBOX_UNAVAILABLE` | `info` | Cell bounding box could not be retrieved from pdfplumber. | Borderless/text-aligned table or partial cell grid in PDF. | Inspect parent table `bounding_box` and page visual layout; do not interpolate cell boxes. |
+| `PDF_TABLE_CANDIDATE_CONFLICT` | `warning` | Line-based and text-based table strategies disagreed on overlapping region. | Mixed borders, split headers, or dense columnar layout. | Compare extracted table matrix against PDF page visually. |
+| `PDF_TEXT_TABLE_OVERLAP` | `info` | A text block materially overlaps an extracted table bbox. | Expected dual extraction of page text and table cells. | Use `overlaps_table_ids` / `overlapping_block_ids` downstream when deduplicating. |
+| `PDF_ZERO_AREA_BBOX` | `warning` | Extracted PDF block reported a degenerate zero-width or zero-height bbox. | Hidden text, rotated glyph artifacts, or PDF producer quirk. | Verify whether text is visible or an invisible artifact. |
+| `PDF_SUSPECTED_SCANNED_PAGE` | `warning` | Page has minimal text and high raster image coverage. | Scanned PDF page without an embedded OCR text layer. | Route page to OCR component in a later pipeline stage. |
+| `PDF_LOW_TEXT_WITH_IMAGES` | `info` | Low text count alongside images below scan threshold. | Cover page, logo-heavy slide, or partial scan. | Review page visually to confirm whether OCR is required. |
+| `PDF_PAGE_EXTRACTION_FAILED` | `error` | Processing a specific page raised an exception. | Malformed page stream or corrupt PDF object on that page. | Inspect PDF page integrity; remaining pages were still processed. |
+| `PDF_METADATA_PRECHECK_WARNING` | `info` | Non-fatal error while reading PDF metadata via `pypdf`. | Non-standard PDF info dictionary. | Informational only; primary layout backend continued. |
+| `PDF_TABLE_ENGINE_OPEN_FAILED` | `warning` | `pdfplumber` failed to open document for table extraction. | Corrupt cross-reference or non-standard PDF structure. | Text/image blocks from layout backend may still be present; check PDF repair. |
+| `CSV_DUPLICATE_HEADERS` | `warning` | Two or more columns share identical header names. | Exported report with repeated period/metric labels. | Reference columns by `column_index` or `extraction_summary.internal_column_references`. |
+| `CSV_RAGGED_ROW` | `warning` | A row has more or fewer columns than the header row. | Missing trailing fields or unquoted delimiter inside field. | Inspect raw line at `source_location.row_number`. |
+| `CSV_ENCODING_UNCERTAIN` | `warning` | Non-UTF-8 CSV decoded via `charset-normalizer` or `latin-1` fallback. | Legacy Windows-1252 or ISO-8859-1 CSV export. | Verify special characters and currency symbols in `decoded_text`. |
+| `CSV_MALFORMED_ROW` | `error` | `csv.reader` encountered a structural syntax error (e.g. unclosed quote). | Broken quoting or corrupted record delimiter. | Inspect `decoded_text` around `source_location.row_number`. |
+| `TXT_ENCODING_FALLBACK` | `warning` / `info` | Non-UTF-8 text file decoded via `charset-normalizer` or `latin-1` fallback. | Legacy encoding without BOM. | Verify currency/punctuation characters in `source_representation.decoded_text`. |
+| `TXT_ALIGNED_TEXT_NOT_PARSED_AS_TABLE` | `info` | Space- or tab-aligned text lines detected and kept as `BlockType.TEXT`. | Fixed-width text report inside `.txt` file. | Parse explicitly downstream only if tabular interpretation is desired. |
+| `XLSX_STREAMING_MODE_LIMITATION` | `warning` | Workbook exceeded normal-mode threshold and used `read_only=True`. | Large file size or cell count above configured normal limits. | Note that images, charts, styles, and merged-cell ranges are unavailable in streaming mode. |
+| `XLSX_DIMENSIONS_UNRELIABLE` | `warning` | Worksheet `<dimension>` tag diverges sharply from populated `<c>` tags. | Stale Excel dimension metadata or formatted empty range. | Rely on populated cell coordinates rather than reported dimension bounds. |
+| `XLSX_REGION_DETECTION_UNCERTAIN` | `info` / `warning` | Adjacent tables touched without blank rows or sheet exceeded `xlsx_region_max_cells`. | Complex multi-table financial worksheet layout. | Inspect split sub-regions or raw sheet coordinates. |
+| `XLSX_FORMULA_CACHE_MISSING` | `warning` | Formula cell has no cached value in `data_only=True` load. | Workbook generated programmatically without Excel evaluation. | Open and re-save in Excel if cached values are required; engine never evaluates formulas. |
+| `XLS_FEATURE_UNSUPPORTED` | `warning` | Legacy `.xls` via `xlrd` cannot expose raw formulas, images, or charts. | Binary BIFF8 `.xls` format limitations. | Convert `.xls` to `.xlsx` if formulas or embedded media are required. |
+| `RESOURCE_LIMIT_EXCEEDED` | `warning` / `error` | A safety limit (`pdf_max_pages`, `xlsx_hard_max_cells`, `asset_max_bytes`, or compression ratio) was hit. | Oversized file, zip bomb, or huge asset. | Adjust configurable limits in `ExtractionSettings` only after verifying input safety. |
+| `UNSUPPORTED_FORMAT` | `error` | File extension and MIME type are outside supported formats. | Unsupported input document passed to service/CLI. | Convert to PDF, TXT, CSV, XLSX, or XLS. |
+| `EXTRACTION_FAILED` | `error` | Document-level extraction failure. | Corrupt or encrypted input file. | Inspect error message and source file integrity. |

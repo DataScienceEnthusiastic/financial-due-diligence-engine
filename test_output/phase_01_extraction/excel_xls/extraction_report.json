@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "extraction_engine_version": "0.1.0",
+  "source_id": "5f4d0ecb7285ede228835537f68f4712139fc7cbf74f10071fa6710f83399ada",
+  "original_filename": "synthetic_legacy_schedule.xls",
+  "file_type": "xls",
+  "file_hash": "5f4d0ecb7285ede228835537f68f4712139fc7cbf74f10071fa6710f83399ada",
+  "file_size_bytes": 131,
+  "page_count": null,
+  "sheet_count": 1,
+  "row_count": null,
+  "content_block_count": 0,
+  "table_count": 1,
+  "cell_count": 4,
+  "asset_count": 0,
+  "empty_page_count": 0,
+  "pages_suspected_scanned": [],
+  "pages_requiring_ocr": [],
+  "warning_count": 1,
+  "parsing_warnings": [
+    {
+      "code": "XLS_FEATURE_UNSUPPORTED",
+      "severity": "warning",
+      "message": "Legacy .xls format read via xlrd: raw formula strings, embedded images, and chart definitions are not supported; only cached/evaluated cell values are exposed.",
+      "source_location": null,
+      "affected_item_id": null,
+      "recoverable": true,
+      "recommended_action": "Convert legacy .xls to .xlsx in Excel if formulas or charts are required."
+    }
+  ],
+  "extraction_errors": [],
+  "processing_status": "partial",
+  "capabilities": {
+    "mode": "xls_legacy",
+    "text_extraction": true,
+    "table_extraction": true,
+    "cell_provenance": true,
+    "coordinates": true,
+    "formulas": false,
+    "cached_values": true,
+    "images": false,
+    "charts_metadata": false,
+    "number_formats": true,
+    "merged_cells": true,
+    "hidden_sheets": true
+  },
+  "unsupported_features": [
+    "raw_formulas",
+    "embedded_images",
+    "chart_definitions"
+  ],
+  "duration_seconds": 0.0023
+}

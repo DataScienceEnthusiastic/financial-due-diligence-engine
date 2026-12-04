@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "extraction_engine_version": "0.1.0",
+  "source_id": "671253dd2801fc7d43abcc01c40ea56ba175349bdcff08bd57ecd62fcd62ac75",
+  "original_filename": "synthetic_financial_memo.txt",
+  "file_type": "txt",
+  "file_hash": "671253dd2801fc7d43abcc01c40ea56ba175349bdcff08bd57ecd62fcd62ac75",
+  "file_size_bytes": 158,
+  "page_count": null,
+  "sheet_count": null,
+  "row_count": 5,
+  "content_block_count": 3,
+  "table_count": 0,
+  "cell_count": 0,
+  "asset_count": 0,
+  "empty_page_count": 0,
+  "pages_suspected_scanned": [],
+  "pages_requiring_ocr": [],
+  "warning_count": 0,
+  "parsing_warnings": [],
+  "extraction_errors": [],
+  "processing_status": "success",
+  "capabilities": {
+    "text_extraction": true,
+    "table_extraction": false,
+    "cell_provenance": false,
+    "coordinates": false,
+    "encoding_metadata": true,
+    "raw_decoded_parsed_distinction": true
+  },
+  "unsupported_features": [],
+  "duration_seconds": 0.0011
+}
