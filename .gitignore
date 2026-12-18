@@ -32,3 +32,6 @@ Thumbs.db
 # Large raw inputs or generated assets if added locally (keep structure via .gitkeep if needed)
 data/raw/pdf/test_pdfs/*.pdf
 test_output/phase_01_extraction/pdf_*/assets/
+
+# Generated extraction output
+test_output/
